@@ -257,6 +257,14 @@ class Workbench(ttk.Frame):
                 self.run()
 
 
+def current_graph(app):
+    """The workbench graph, loading the latest saved one if this screen was opened first."""
+    wb = app.view("Workbench")
+    if wb.g.n == 0:
+        wb.refresh()
+    return wb.g
+
+
 class Formats(ttk.Frame):
     title = "Import and export"
 
@@ -279,7 +287,7 @@ class Formats(ttk.Frame):
         self.export()
 
     def export(self):
-        g = self.app.view("Workbench").g
+        g = current_graph(self.app)
         fmt = self.fmt.get()
         if fmt == "Adjacency matrix":
             text = gr.to_matrix(g)
@@ -344,7 +352,7 @@ class Properties(ttk.Frame):
         self.degrees.pack(side="left", fill="both", expand=True)
 
     def refresh(self):
-        g = self.app.view("Workbench").g
+        g = current_graph(self.app)
         p = gr.properties(g)
         for w in self.summary.winfo_children():
             w.destroy()
